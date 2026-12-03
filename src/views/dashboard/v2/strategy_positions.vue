@@ -229,6 +229,11 @@ export default {
             
             // 实盘仓位(y表示千位值;y2是精确值)
             for(const styID of config.activeStrategyIDs){
+                // 有些动态策略可能没有任何active的workers(eg, prm策略)
+                if (!(styID in styPositions)){
+                    continue
+                }
+
                 var data = styPositions[styID]
                 if (config.mergeStrategyIDs.includes(styID)){
                     livePositions.push({
