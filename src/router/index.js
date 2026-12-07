@@ -227,9 +227,9 @@ export const constantRoutes = [
         meta: { title: '警报事件', icon: 'el-icon-warning' }
       }, 
       {
-        path: '/analysis/pnl_live',
+        path: '/analysis/pnl_live_hour',
         name: '实盘收益',
-        component: () => import('@/views/analysis/pnl_live'),
+        component: () => import('@/views/analysis/pnl_live_hour'),
         meta: { title: '实盘收益', icon: 'el-icon-wind-power' }
       },
       {

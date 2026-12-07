@@ -1148,12 +1148,12 @@ export default {
                 'in_performance',
                 'pm_performance',
                 'rsi_performance',
-                'pb_performance',
-                'low_tb_performance',
-                'low_5s_performance',
-                'mid_5s_performance',
-                'high_5s_performance',
-                'super_high_3s_performance'
+                'ad_performance',
+                'mix2_tb_performance',
+                'mix6_low_performance',
+                'mix6_mid_performance',
+                'mix6_high_performance',
+                'mix4_super_high_performance'
             ]
             this.mddDatasAvailable = false
             this.mddDatas = {}

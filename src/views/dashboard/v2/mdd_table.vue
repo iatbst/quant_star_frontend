@@ -150,12 +150,12 @@ export default {
 
             // 第一行
             var row1 = {}
-            row1.name1 = '单TC'
-            row1.dd1 = this.mddDatas.low_tb_performance.dd
-            row1.dd_days1 = this.mddDatas.low_tb_performance.dd_days
-            row1.mdd11 = this.mddDatas.low_tb_performance.mdd_list[0]   
-            row1.mdd21 = this.mddDatas.low_tb_performance.mdd_list[1]   
-            row1.mdd31 = this.mddDatas.low_tb_performance.mdd_list[2]  
+            row1.name1 = '双TB'
+            row1.dd1 = this.mddDatas.mix2_tb_performance.dd
+            row1.dd_days1 = this.mddDatas.mix2_tb_performance.dd_days
+            row1.mdd11 = this.mddDatas.mix2_tb_performance.mdd_list[0]   
+            row1.mdd21 = this.mddDatas.mix2_tb_performance.mdd_list[1]   
+            row1.mdd31 = this.mddDatas.mix2_tb_performance.mdd_list[2]  
             row1.name2 = 'TC'
             row1.dd2 = this.mddDatas.tb_performance.dd
             row1.dd_days2 = this.mddDatas.tb_performance.dd_days
@@ -166,12 +166,12 @@ export default {
             
             // 第二行
             var row2 = {}
-            row2.name1 = '5S-L'
-            row2.dd1 = this.mddDatas.low_5s_performance.dd
-            row2.dd_days1 = this.mddDatas.low_5s_performance.dd_days
-            row2.mdd11 = this.mddDatas.low_5s_performance.mdd_list[0]   
-            row2.mdd21 = this.mddDatas.low_5s_performance.mdd_list[1]   
-            row2.mdd31 = this.mddDatas.low_5s_performance.mdd_list[2]  
+            row2.name1 = '6S-L'
+            row2.dd1 = this.mddDatas.mix6_low_performance.dd
+            row2.dd_days1 = this.mddDatas.mix6_low_performance.dd_days
+            row2.mdd11 = this.mddDatas.mix6_low_performance.mdd_list[0]   
+            row2.mdd21 = this.mddDatas.mix6_low_performance.mdd_list[1]   
+            row2.mdd31 = this.mddDatas.mix6_low_performance.mdd_list[2]  
             row2.name2 = 'RS'
             row2.dd2 = this.mddDatas.rsi_performance.dd
             row2.dd_days2 = this.mddDatas.rsi_performance.dd_days
@@ -182,12 +182,12 @@ export default {
 
             // 第三行
             var row3 = {}
-            row3.name1 = '5S-M'
-            row3.dd1 = this.mddDatas.mid_5s_performance.dd
-            row3.dd_days1 = this.mddDatas.mid_5s_performance.dd_days
-            row3.mdd11 = this.mddDatas.mid_5s_performance.mdd_list[0]   
-            row3.mdd21 = this.mddDatas.mid_5s_performance.mdd_list[1]   
-            row3.mdd31 = this.mddDatas.mid_5s_performance.mdd_list[2]  
+            row3.name1 = '6S-M'
+            row3.dd1 = this.mddDatas.mix6_mid_performance.dd
+            row3.dd_days1 = this.mddDatas.mix6_mid_performance.dd_days
+            row3.mdd11 = this.mddDatas.mix6_mid_performance.mdd_list[0]   
+            row3.mdd21 = this.mddDatas.mix6_mid_performance.mdd_list[1]   
+            row3.mdd31 = this.mddDatas.mix6_mid_performance.mdd_list[2]  
             row3.name2 = 'IN'
             row3.dd2 = this.mddDatas.in_performance.dd
             row3.dd_days2 = this.mddDatas.in_performance.dd_days
@@ -198,12 +198,12 @@ export default {
 
             // 第四行
             var row4 = {}
-            row4.name1 = '5S-H'
-            row4.dd1 = this.mddDatas.high_5s_performance.dd
-            row4.dd_days1 = this.mddDatas.high_5s_performance.dd_days
-            row4.mdd11 = this.mddDatas.high_5s_performance.mdd_list[0]   
-            row4.mdd21 = this.mddDatas.high_5s_performance.mdd_list[1]   
-            row4.mdd31 = this.mddDatas.high_5s_performance.mdd_list[2]  
+            row4.name1 = '6S-H'
+            row4.dd1 = this.mddDatas.mix6_high_performance.dd
+            row4.dd_days1 = this.mddDatas.mix6_high_performance.dd_days
+            row4.mdd11 = this.mddDatas.mix6_high_performance.mdd_list[0]   
+            row4.mdd21 = this.mddDatas.mix6_high_performance.mdd_list[1]   
+            row4.mdd31 = this.mddDatas.mix6_high_performance.mdd_list[2]  
             row4.name2 = 'PM'
             row4.dd2 = this.mddDatas.pm_performance.dd
             row4.dd_days2 = this.mddDatas.pm_performance.dd_days
@@ -214,19 +214,18 @@ export default {
 
             // 第五行
             var row5 = {}
-            row5.name1 = '3S-H'
-            row5.dd1 = this.mddDatas.super_high_3s_performance.dd
-            row5.dd_days1 = this.mddDatas.super_high_3s_performance.dd_days
-            row5.mdd11 = this.mddDatas.super_high_3s_performance.mdd_list[0]   
-            row5.mdd21 = this.mddDatas.super_high_3s_performance.mdd_list[1]   
-            row5.mdd31 = this.mddDatas.super_high_3s_performance.mdd_list[2]
-            // 删除了PB策略  
-            row5.name2 = null
-            row5.dd2 = 0
-            row5.dd_days2 = 0
-            row5.mdd12 = 0
-            row5.mdd22 = 0
-            row5.mdd32 = 0
+            row5.name1 = '4S-H'
+            row5.dd1 = this.mddDatas.mix4_super_high_performance.dd
+            row5.dd_days1 = this.mddDatas.mix4_super_high_performance.dd_days
+            row5.mdd11 = this.mddDatas.mix4_super_high_performance.mdd_list[0]   
+            row5.mdd21 = this.mddDatas.mix4_super_high_performance.mdd_list[1]   
+            row5.mdd31 = this.mddDatas.mix4_super_high_performance.mdd_list[2]
+            row5.name2 = 'AD'
+            row5.dd2 = this.mddDatas.ad_performance.dd
+            row5.dd_days2 = this.mddDatas.ad_performance.dd_days
+            row5.mdd12 = this.mddDatas.ad_performance.mdd_list[0]   
+            row5.mdd22 = this.mddDatas.ad_performance.mdd_list[1]   
+            row5.mdd32 = this.mddDatas.ad_performance.mdd_list[2]  
             this.mddRows.push(row5) 
         },
 
