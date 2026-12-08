@@ -193,7 +193,7 @@
                         刷新频率:收益每日更新一次(北京时间0点)
                     </li>
                     <li align="left" style="font-size: 10px">
-                        初始日期设置不得早于(包括): {{ this.firstDBDate }}
+                        初始日期设置不得早于: {{ this.firstDBDateDisplay }}
                     </li>                    
                     <li align="left" style="font-size: 10px">
                         第一层表格展示策略层面的收益(即使收益为0也显示);第二层表格展示Worker层面的收益(如果收益为0则不显示)
@@ -296,7 +296,7 @@ export default {
                 endDt = new Date(endDt.getTime() - endDt.getTimezoneOffset() * 60000).toISOString().slice(0, 10).replace('T', ' ');
 
                 if (startDt < this.firstDBDate){
-                    alert('初始日期不能早于' + this.firstDBDate + '(包括)!')
+                    alert('初始日期不能早于' + this.firstDBDateDisplay + '!')
                     return
                 }
                 if (endDt > yesterdayDt){
