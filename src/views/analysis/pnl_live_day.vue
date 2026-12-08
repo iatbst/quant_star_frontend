@@ -10,7 +10,7 @@
                     <el-date-picker
                     style="margin-left: 50px"
                     v-model="datetimeRange"
-                    type="datetimerange"
+                    type="daterange"
                     range-separator="至"
                     start-placeholder="开始时间"
                     end-placeholder="结束时间">
@@ -184,11 +184,17 @@
                 <!--- 说明 --->
                 <ul>
                     <li align="left" style="font-size: 10px">
-                        时间范围:默认展示今日0点到当前小时的收益排名分析;时间范围选择遵守左开右闭原则(00:00:00 ~ 12:00:00表示零点到11点结束时的收益);最多展示最近14天收益数据
+                        时间范围选择遵守左闭右闭原则(2026-12-06 ~ 2026-12-07表示这2天产生的的收益)
+                    </li>                    
+                    <li align="left" style="font-size: 10px">
+                        默认展示今年为止收益
                     </li>
                     <li align="left" style="font-size: 10px">
-                        刷新频率:收益每个小时更新一次
+                        刷新频率:收益每日更新一次(北京时间0点)
                     </li>
+                    <li align="left" style="font-size: 10px">
+                        初始日期设置不得早于(包括): {{ this.firstDBDate }}
+                    </li>                    
                     <li align="left" style="font-size: 10px">
                         第一层表格展示策略层面的收益(即使收益为0也显示);第二层表格展示Worker层面的收益(如果收益为0则不显示)
                     </li>
@@ -208,7 +214,7 @@ import { toFixed } from  '@/utils/general'
 import { getTradeById } from '@/api/trade'
 import { getOrders } from '@/api/order'
 import { getWalletDatas } from '@/api/wallet'
-import { getNormalWorkerDatas } from '@/api/worker'
+import { getWorkerDatas } from '@/api/worker'
 import trades from '@/views/trade/_worker_trades'
 import { getTradesByWorker } from '@/api/trade'
 import { getBacktestReportByName } from '@/api/backtest_report'
@@ -255,7 +261,10 @@ export default {
             },
 
             startDt: null,
-            endDt: null
+            endDt: null,
+            
+            // 后台数据最早日期
+            firstDBDate: '2026-12-06'
         }
     },
 
@@ -273,36 +282,56 @@ export default {
 
         // 获取实盘pnl
         getLivePnl(){
-            // 准备实盘start/end
-            var keepDays = 14   // 最多查询天数
-            var ep = Math.round(Date.now()/1000)
-            var currentDt = new Date((ep - ep%3600)*1000).toISOString().slice(0, 19).replace('T', ' ')
-            var earlyDt = new Date((ep - ep%3600 - 3600*24*keepDays + 3600)*1000).toISOString().slice(0, 19).replace('T', ' ')
-            if(this.datetimeRange.length == 2){
-                var startDt = this.datetimeRange[0].toISOString().slice(0, 19).replace('T', ' ')    // UTC
-                var endDt = this.datetimeRange[1].toISOString().slice(0, 19).replace('T', ' ')      // UTC
-                if (endDt > currentDt){
-                    alert('结束时间不能超过当前小时!')
-                    return
-                }
-                if (startDt < earlyDt){
-                    alert('只支持查询最近'+keepDays+'天的数据!')
-                    return
-                }
-            } else {
-                // 默认今天的pnl
-                ep += 3600*8
-                var startDt = new Date((ep - ep%86400 - 3600*8)*1000).toISOString().slice(0, 19).replace('T', ' ')    // UTC
-                var endDt = currentDt    // UTC                  
-            }
+            // 准备起始和结束日期
+            const date = new Date();
+            date.setDate(date.getDate() - 1);
+            const yesterdayDt = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
-            // 展示时间范围
-            this.startDt = new Date(startDt)
-            this.startDt.setHours(this.startDt.getHours() + 16)
-            this.startDt = this.startDt.toISOString().slice(0, 19).replace('T', ' ') 
+            if(this.datetimeRange.length == 2){
+                var startDt = new Date(this.datetimeRange[0]);
+                startDt.setDate(this.datetimeRange[0].getDate() - 1);   // 查询起始日期必须比设置的日期要早1日, 因为后台是按照日期记录当日结束时的pnl
+                startDt = new Date(startDt.getTime() - startDt.getTimezoneOffset() * 60000).toISOString().slice(0, 10).replace('T', ' ');
+                var endDt = this.datetimeRange[1]
+                endDt = new Date(endDt.getTime() - endDt.getTimezoneOffset() * 60000).toISOString().slice(0, 10).replace('T', ' ');
+
+                if (startDt < this.firstDBDate){
+                    alert('初始日期不能早于' + this.firstDBDate + '(包括)!')
+                    return
+                }
+                if (endDt > yesterdayDt){
+                    alert('结束日期' + endDt + '不能超过昨日日期' + yesterdayDt + '!')
+                    return
+                }
+                // 展示初始日期
+                this.startDt = new Date(this.datetimeRange[0])
+                this.startDt = new Date(this.startDt.getTime() - this.startDt.getTimezoneOffset() * 60000).toISOString().slice(0, 10).replace('T', ' ');
+            } else {
+                // 默认今年的pnl
+                const firstDay = new Date(new Date().getFullYear(), 0, 1);
+                var startDt = new Date(firstDay);
+                startDt.setDate(firstDay.getDate() - 1);   // 查询起始日期必须比设置的日期要早1日, 因为后台是按照日期记录当日结束时的pnl
+                startDt = new Date(startDt.getTime() - startDt.getTimezoneOffset() * 60000).toISOString().slice(0, 10).replace('T', ' ');
+                
+                if (startDt < this.firstDBDate){
+                    startDt = this.firstDBDate   // 不能早于后台最早数据
+                    // 展示初始日期
+                    this.startDt = this.firstDBDate
+                }  else {
+                    // 展示初始日期
+                    this.startDt = new Date(firstDay.getTime() - firstDay.getTimezoneOffset() * 60000).toISOString().slice(0, 10).replace('T', ' ');
+                }
+                var endDt = yesterdayDt    // 昨日日期  
+                
+                // temp
+                if (endDt <= startDt){
+                    alert('初始日期' + startDt + '必须超过结束日期' + endDt + '!')
+                    return
+                }
+            }
+            
+            // 展示结束日期
             this.endDt = new Date(endDt)
-            this.endDt.setHours(this.endDt.getHours() + 16)
-            this.endDt = this.endDt.toISOString().slice(0, 19).replace('T', ' ') 
+            this.endDt = new Date(this.endDt.getTime() - this.endDt.getTimezoneOffset() * 60000).toISOString().slice(0, 10).replace('T', ' ');
 
             // 获取pnl
             this.pnlDatas = []
@@ -311,16 +340,17 @@ export default {
             var workerPnls = []
             // alert('开始爬取数据.')
             for(let host of this.pfoHosts){
-                // 获取worker.data.pnl_line
-                getNormalWorkerDatas(host, 'worker,pnl_line').then(response => {
+                // 获取worker.data.pnl_line2
+                // 注意: 是获取所有workers(包括已经下线的workers!)
+                getWorkerDatas(host, 'worker,pnl_line2').then(response => {
                     count += 1
 
                     // 提取信息
                     var pnls = []
                     for(var i = 0; i < response.results.length; i++){
-                        if(response.results[i].pnl_line !== null && startDt in response.results[i].pnl_line && endDt in response.results[i].pnl_line){
+                        if(response.results[i].pnl_line2 !== null && startDt in response.results[i].pnl_line2 && endDt in response.results[i].pnl_line2){
                             // 只处理startDt和endDt都存在的pnl
-                            var pnl = response.results[i]["pnl_line"][endDt] - response.results[i]["pnl_line"][startDt]
+                            var pnl = response.results[i]["pnl_line2"][endDt] - response.results[i]["pnl_line2"][startDt]
                             var exchange = response.results[i].worker.name.split('_')[0]    //worker第一位表示平台
                             var strategy = response.results[i].worker.strategy_name
                             var strategyID = response.results[i].worker.name.slice(-1,)     //worker最后一位表示子策略

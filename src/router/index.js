@@ -173,6 +173,20 @@ export const constantRoutes = [
     ]
   },
 
+  {
+    path: '/analysis/pnl_live_day',
+    component: Layout,
+    redirect: '/analysis/pnl_live_day',
+    children: [
+      {
+        path: '/analysis/pnl_live_day',
+        name: '收益',
+        component: () => import('@/views/analysis/pnl_live_day'),
+        meta: { title: '收益', icon: 'el-icon-s-marketing' }
+      }
+    ]
+  },
+
   // {
   //   path: '/fee',
   //   component: Layout,
@@ -231,7 +245,7 @@ export const constantRoutes = [
         name: '实盘收益',
         component: () => import('@/views/analysis/pnl_live_hour'),
         meta: { title: '实盘收益', icon: 'el-icon-wind-power' }
-      },
+      },     
       {
         path: '/analysis/pnl',
         name: '实盘VS回测',
