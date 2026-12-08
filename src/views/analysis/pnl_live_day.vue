@@ -264,7 +264,8 @@ export default {
             endDt: null,
             
             // 后台数据最早日期
-            firstDBDate: '2026-12-06'
+            firstDBDate: '2026-12-06',
+            firstDBDateDisplay: '2026-12-07'    // 展示时
         }
     },
 
@@ -315,7 +316,7 @@ export default {
                 if (startDt < this.firstDBDate){
                     startDt = this.firstDBDate   // 不能早于后台最早数据
                     // 展示初始日期
-                    this.startDt = this.firstDBDate
+                    this.startDt = this.firstDBDateDisplay
                 }  else {
                     // 展示初始日期
                     this.startDt = new Date(firstDay.getTime() - firstDay.getTimezoneOffset() * 60000).toISOString().slice(0, 10).replace('T', ' ');
