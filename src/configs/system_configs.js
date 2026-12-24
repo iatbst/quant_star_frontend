@@ -89,10 +89,10 @@ const tbTradfiGateHosts = [
 
 const tbTradfiHosts = [
     'http://ec2-13-115-133-22.ap-northeast-1.compute.amazonaws.com:8000/api',    // binance_tb_tradfi_1
-    'http://ec2-13-196-30-121.ap-northeast-1.compute.amazonaws.com:8000/api',       // okex_tb_tradfi_1
-    'http://ec2-18-176-240-173.ap-northeast-1.compute.amazonaws.com:8000/api',  // bybit_tb_tradfi_1
-    'http://ec2-57-182-60-43.ap-northeast-1.compute.amazonaws.com:8000/api',    // bitget_tb_tradfi_1
-
+    'http://ec2-13-196-30-121.ap-northeast-1.compute.amazonaws.com:8000/api',    // okex_tb_tradfi_1
+    'http://ec2-18-176-240-173.ap-northeast-1.compute.amazonaws.com:8000/api',   // bybit_tb_tradfi_1
+    'http://ec2-57-182-60-43.ap-northeast-1.compute.amazonaws.com:8000/api',     // bitget_tb_tradfi_1
+    'http://ec2-35-72-96-111.ap-northeast-1.compute.amazonaws.com:8000/api',     // gate_tb_tradfi_1
 ]
 
 var production_hosts = [
@@ -126,8 +126,8 @@ var production_hosts = [
 
     // 东京: Gate
     'http://ec2-13-196-246-228.ap-northeast-1.compute.amazonaws.com:8000/api',  // gate_tb_1
-    'http://ec2-35-72-96-111.ap-northeast-1.compute.amazonaws.com:8000/api',  // gate_tb_tradfi_1
-    'http://ec2-43-206-67-81.ap-northeast-1.compute.amazonaws.com:8000/api',   // gate_prm_1
+    'http://ec2-35-72-96-111.ap-northeast-1.compute.amazonaws.com:8000/api',    // gate_tb_tradfi_1
+    'http://ec2-43-206-67-81.ap-northeast-1.compute.amazonaws.com:8000/api',    // gate_prm_1
     'http://ec2-52-198-20-113.ap-northeast-1.compute.amazonaws.com:8000/api',   // gate_rsi_1
 ]
 
@@ -162,7 +162,8 @@ const exchanges = [
     'binance',
     'okex',
     'bybit',
-    'bitget'
+    'bitget',
+    'gate'
     //'huobi'
 ]
 
@@ -249,6 +250,9 @@ const strategyAlias = {
     'trendline-break-tradfi-stock': 'TS',
     'trendline_break_tradfi_future': 'TF',
     'trendline-break-tradfi-future': 'TF',
+
+    'trendline_break_tradfi': 'TS/TF',
+    'trendline-break-tradfi': 'TS/TF',
 }
 
 

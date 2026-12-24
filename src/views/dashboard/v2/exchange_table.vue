@@ -94,7 +94,27 @@
                     </span> 
                     &nbsp|&nbsp{{ (Math.abs(scope.row.bitgetPosition)/scope.row.bitgetBalance).toFixed(2) }}X              
                 </template>   
-            </el-table-column>                   
+            </el-table-column>    
+
+            <el-table-column label="GATE资金(k)" min-width="10%" align="center">
+                <template slot-scope="scope">
+                    <span style="">
+                        {{toThousands(Math.round(scope.row.gateBalance/1000))}}
+                    </span>              
+                </template>
+            </el-table-column>
+
+            <el-table-column label="GATE仓位(k)" min-width="10%" align="center">
+                <template slot-scope="scope">
+                    <span style="color: green" v-if="scope.row.gatePosition >= 0">
+                        {{toThousands(Math.round(scope.row.gatePosition/1000))}}
+                    </span>   
+                    <span style="color: red" v-else>
+                        {{toThousands(Math.round(scope.row.gatePosition/1000))}}
+                    </span> 
+                    &nbsp|&nbsp{{ (Math.abs(scope.row.gatePosition)/scope.row.gateBalance).toFixed(2) }}X              
+                </template>   
+            </el-table-column>                 
         </el-table>
     </div>
 </template>
@@ -146,10 +166,12 @@ export default {
                 okexPosition: null,
                 bybitPosition: null,
                 bitgetPosition: null,
+                gatePosition: null,
                 binanceBalance: null,
                 okexBalance: null,
                 bybitBalance: null,
                 bitgetBalance: null,
+                gateBalance: null,
                 // sunPnl: null,
                 // jiaPnl: null
             }],
@@ -178,14 +200,18 @@ export default {
                     this.exchangeDatas[0].okexBalance = data.wallet.usdt_amount
                     this.exchangeDatas[0].okexPosition = data.positions.summary.usdt_long + data.positions.summary.usdt_short
                 }   
-                if(data.subaccount.account.name == 'bybit_475492692@qq.com'){
+                if(data.subaccount.account.name == 'bybit_iatbst@gmail.com'){
                     this.exchangeDatas[0].bybitBalance = data.wallet.usdt_amount
                     this.exchangeDatas[0].bybitPosition = data.positions.summary.usdt_long + data.positions.summary.usdt_short
                 }  
-                if(data.subaccount.account.name == 'bitget_475492692@qq.com'){
+                if(data.subaccount.account.name == 'bitget_iatbst@gmail.com'){
                     this.exchangeDatas[0].bitgetBalance = data.wallet.usdt_amount
                     this.exchangeDatas[0].bitgetPosition = data.positions.summary.usdt_long + data.positions.summary.usdt_short
-                }               
+                }   
+                if(data.subaccount.account.name == 'gate_iatbst@gmail.com'){
+                    this.exchangeDatas[0].gateBalance = data.wallet.usdt_amount
+                    this.exchangeDatas[0].gatePosition = data.positions.summary.usdt_long + data.positions.summary.usdt_short
+                }              
             }
 
             // 更新系统杠杆率

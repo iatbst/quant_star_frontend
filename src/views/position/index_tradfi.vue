@@ -12,7 +12,7 @@
             v-bind:title="'传统金融仓位排名'"
             v-bind:tops="10"
             v-if="
-            tbTradfiBinancePositionsAvailable && tbTradfiOkexPositionsAvailable && tbTradfiBybitPositionsAvailable && tbTradfiBitgetPositionsAvailable
+            tbTradfiBinancePositionsAvailable && tbTradfiOkexPositionsAvailable && tbTradfiBybitPositionsAvailable && tbTradfiBitgetPositionsAvailable && tbTradfiGatePositionsAvailable
             "
             ></position-ranks2> 
           </div>
@@ -89,6 +89,18 @@
             v-if="tbTradfiBitgetPositionsAvailable"
             ></position-map2> 
 
+            <position-map2 
+            v-bind:positions="tbTradfiGatePositions" 
+            v-bind:positions-loading="tbTradfiGatePositionsLoading"
+            v-bind:exchange="'Gate'"
+            v-bind:strategy="'T-Tradfi'"
+            v-bind:col-count="5"
+            v-bind:show-zero="true"
+            v-bind:sort-coin="true"
+            v-bind:sort-coin-weights="gateSortWeights"
+            v-if="tbTradfiGatePositionsAvailable"
+            ></position-map2> 
+
             <!--- 刷新说明 --->
             <div align="left">
                 <el-tooltip placement="top-start" align="left">
@@ -125,10 +137,7 @@ export default {
             tbTradfiOkexHosts: config.tbTradfiOkexHosts,
             tbTradfiBybitHosts: config.tbTradfiBybitHosts,
             tbTradfiBitgetHosts: config.tbTradfiBitgetHosts,
-            // tbTradfiBinanceSortWeights: config.tbTradfiBinanceSortWeights,
-            // tbOkexSortWeights: config.tbOkexSortWeights,
-            // tbBybitSortWeights: config.tbOkexSortWeights,
-            // tbBitgetSortWeights: config.tbOkexSortWeights,
+            tbTradfiGateHosts: config.tbTradfiGateHosts,
 
             positions: [],
             positionsAvailable: false,
@@ -146,11 +155,15 @@ export default {
             tbTradfiBitgetPositions: [],
             tbTradfiBitgetPositionsAvailable: false,
             tbTradfiBitgetPositionsLoading: false,
+            tbTradfiGatePositions: [],
+            tbTradfiGatePositionsAvailable: false,
+            tbTradfiGatePositionsLoading: false,
 
             binanceSortWeights: {},
             okexSortWeights: {},
             bybitSortWeights: {},
             bitgetSortWeights: {},
+            gateSortWeights: {},
 
             refreshInterval: 1000,
             refreshIntervalId: null,
@@ -321,6 +334,43 @@ export default {
                             // 排序
                             this.tbTradfiBitgetPositionsAvailable = true
                             this.tbTradfiBitgetPositionsLoading = false
+                        }
+                    }
+                )
+            }
+
+            // tb gate
+            this.tbTradfiGatePositions = []
+            var tbTradfiGateCount = 0
+            this.tbTradfiGatePositionsLoading = true
+            this.tbTradfiGatePositionsAvailable = false
+            for(var i = 0; i < this.tbTradfiGateHosts.length; i++){
+                getPositions(this.tbTradfiGateHosts[i], 'normal').then(response => {
+                        tbTradfiGateCount += 1
+                        var positions = response.results
+                        // 每个position添加其他信息
+                        for (let j = 0; j < positions.length; j++){
+                            positions[j]['host'] = response.config.baseURL
+
+                            // 区分美股VS期货
+                            var coin = positions[j].worker.name.split('/')[0].split('_').slice(-1,)[0]
+                            if(positions[j].worker.crypto_product_type == 'stock'){
+                                this.stockPositions.push(positions[j])
+                                this.gateSortWeights[coin] = 1   // stock权重 > future权重
+                            } else {
+                                this.futurePositions.push(positions[j])
+                                this.gateSortWeights[coin] = 0   // stock权重 > future权重
+                            }
+                        }
+                        this.tbTradfiGatePositions = this.tbTradfiGatePositions.concat(positions)
+                        this.positions = this.positions.concat(positions)
+                        if (tbTradfiGateCount === this.tbTradfiGateHosts.length ){
+                            // weight按照ABC再次排序
+                            this.gateSortWeights = this.rebuildWeights(this.gateSortWeights)
+
+                            // 排序
+                            this.tbTradfiGatePositionsAvailable = true
+                            this.tbTradfiGatePositionsLoading = false
                         }
                     }
                 )

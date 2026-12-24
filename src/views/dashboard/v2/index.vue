@@ -328,6 +328,30 @@
 
             </div>
         </el-col>
+
+        <!-- Gate -->
+        <el-col :span="6" align="center">
+            <div style="margin-bottom: 20px; width: 100%">
+            <exchange-value-lines
+            v-bind:values="
+            [
+                {
+                    title: liveValueLines.gate.name,
+                    data: liveValueLines.gate.data,
+                },
+                {
+                    title: btValueLines.gate.name,
+                    data: btValueLines.gate.data,
+                    color: 'lightgray'
+                },
+            ]
+            "
+            v-if="liveValueLines.gate.available && btValueLines.gate.available" 
+            style="margin-bottom: 20px">
+            </exchange-value-lines>
+
+            </div>
+        </el-col>
     </el-row>
 
     <!--- 回撤表 ---
@@ -431,11 +455,10 @@
             <strategy-positions
             v-bind:positions="positions"
             v-if="
-            tbBinancePositionsAvailable 
-            && tbOkexPositionsAvailable && tbBybitPositionsAvailable && tbBitgetPositionsAvailable &&
-            rsiOkexPositionsAvailable && rsiBybitPositionsAvailable && rsiBinancePositionsAvailable &&
+            tbBinancePositionsAvailable && tbOkexPositionsAvailable && tbBybitPositionsAvailable && tbBitgetPositionsAvailable && tbGatePositionsAvailable &&
+            rsiOkexPositionsAvailable && rsiBybitPositionsAvailable && rsiBinancePositionsAvailable && rsiGatePositionsAvailable &&
             inOkexPositionsAvailable && inBybitPositionsAvailable && inBinancePositionsAvailable &&
-            prmOkexPositionsAvailable && prmBybitPositionsAvailable && prmBinancePositionsAvailable &&
+            prmOkexPositionsAvailable && prmBybitPositionsAvailable && prmBinancePositionsAvailable && prmGatePositionsAvailable &&
             dadOkexPositionsAvailable && dadBybitPositionsAvailable && dadBinancePositionsAvailable &&
             tbTradfiPositionsAvailable
             "
@@ -472,12 +495,12 @@
             <position-ranks2
             v-bind:positions="positions"
             v-if="
-            tbBinancePositionsAvailable 
-            && tbOkexPositionsAvailable && tbBybitPositionsAvailable && tbBitgetPositionsAvailable &&
-            rsiOkexPositionsAvailable && rsiBybitPositionsAvailable && rsiBinancePositionsAvailable &&
+            tbBinancePositionsAvailable && tbOkexPositionsAvailable && tbBybitPositionsAvailable && tbBitgetPositionsAvailable && tbGatePositionsAvailable &&
+            rsiOkexPositionsAvailable && rsiBybitPositionsAvailable && rsiBinancePositionsAvailable && rsiGatePositionsAvailable &&
             inOkexPositionsAvailable && inBybitPositionsAvailable && inBinancePositionsAvailable &&
-            prmOkexPositionsAvailable && prmBybitPositionsAvailable && prmBinancePositionsAvailable &&
-            dadOkexPositionsAvailable && dadBybitPositionsAvailable && dadBinancePositionsAvailable
+            prmOkexPositionsAvailable && prmBybitPositionsAvailable && prmBinancePositionsAvailable && prmGatePositionsAvailable &&
+            dadOkexPositionsAvailable && dadBybitPositionsAvailable && dadBinancePositionsAvailable &&
+            tbTradfiPositionsAvailable
             "
             ></position-ranks2> 
 
@@ -630,18 +653,18 @@ export default {
             tbOkexHosts: config.tbOkexHosts,
             tbBybitHosts: config.tbBybitHosts,
             tbBitgetHosts: config.tbBitgetHosts,
-            // pbOkexHosts: config.pbOkexHosts,
-            // pbBybitHosts: config.pbBybitHosts,
-            // pbBinanceHosts: config.pbBinanceHosts,
+            tbGateHosts: config.tbGateHosts,
             rsiOkexHosts: config.rsiOkexHosts,
             rsiBybitHosts: config.rsiBybitHosts,
             rsiBinanceHosts: config.rsiBinanceHosts,
+            rsiGateHosts: config.rsiGateHosts,
             inOkexHosts: config.inOkexHosts,
             inBybitHosts: config.inBybitHosts,
             inBinanceHosts: config.inBinanceHosts,
             prmOkexHosts: config.prmOkexHosts,
             prmBybitHosts: config.prmBybitHosts,
-            prmBinanceHosts: config.prmBinanceHosts,         
+            prmBinanceHosts: config.prmBinanceHosts,        
+            prmGateHosts: config.prmGateHosts,   
             tbBinanceSortWeights: config.tbBinanceSortWeights,
             tbOkexSortWeights: config.tbOkexSortWeights,
             tbBybitSortWeights: config.tbOkexSortWeights,
@@ -714,15 +737,9 @@ export default {
             tbBitgetositions: [],
             tbBitgetPositionsAvailable: false,
             tbBitgetPositionsLoading: false,
-            // pbOkexPositions: [],
-            // pbOkexPositionsAvailable: false,
-            // pbOkexPositionsLoading: false,
-            // pbBybitPositions: [],
-            // pbBybitPositionsAvailable: false,
-            // pbBybitPositionsLoading: false,
-            // pbBinancePositions: [],
-            // pbBinancePositionsAvailable: false,
-            // pbBinancePositionsLoading: false,
+            tbGatePositions: [],
+            tbGatePositionsAvailable: false,
+            tbGatePositionsLoading: false,
             rsiOkexPositions: [],
             rsiOkexPositionsAvailable: false,
             rsiOkexPositionsLoading: false,
@@ -732,6 +749,9 @@ export default {
             rsiBinancePositions: [],
             rsiBinancePositionsAvailable: false,
             rsiBinancePositionsLoading: false,
+            rsiGatePositions: [],
+            rsiGatePositionsAvailable: false,
+            rsiGatePositionsLoading: false,
             inOkexPositions: [],
             inOkexPositionsAvailable: false,
             inOkexPositionsLoading: false,
@@ -741,6 +761,9 @@ export default {
             inBinancePositions: [],
             inBinancePositionsAvailable: false,
             inBinancePositionsLoading: false,
+            prmGatePositions: [],
+            prmGatePositionsAvailable: false,
+            prmGatePositionsLoading: false,
             prmOkexPositions: [],
             prmOkexPositionsAvailable: false,
             prmOkexPositionsLoading: false,
@@ -796,7 +819,12 @@ export default {
                     'name': 'Bitget实盘',
                     'data': null,
                     'available': false
-                },                                           
+                },  
+                'gate': {
+                    'name': 'Gate实盘',
+                    'data': null,
+                    'available': false
+                },                                          
             },
 
             // 记录策略回测资产曲线
@@ -829,7 +857,13 @@ export default {
                     'data': null,
                     //'change': null,     // 滚动变化率(eg, 60日资产增长率)
                     'available': false
-                },                                           
+                },  
+               'gate': {
+                    'name': 'Gate回测',
+                    'data': null,
+                    //'change': null,     // 滚动变化率(eg, 60日资产增长率)
+                    'available': false
+                },                                          
             },
 
             // 策略的Pnl Line(今年)
@@ -1010,7 +1044,11 @@ export default {
 
                 // 特殊处理: trendline_break_tradfi
                 if (sty == 'trendline_break_tradfi'){
-                    sty = sty + '_' + data.crypto_product_type  // trendline_break_tradfi_stock OR trendline_break_tradfi_future
+                    if (data.crypto_product_type == 'stock'){
+                        sty = sty + '_stock'   // 股票类
+                    } else {
+                        sty = sty + '_future'  // 其他期货类(eg, bond, currency, commodity等), 不标注就默认为future
+                    }
                 }
                 
                 if (!(sty in this.todayStrategyPnl)){
@@ -1582,80 +1620,30 @@ export default {
                 )
             }
 
-            // // pb okex
-            // this.pbOkexPositions = []
-            // var pbOkexCount = 0
-            // this.pbOkexPositionsLoading = true
-            // this.pbOkexPositionsAvailable = false
-            // for(var i = 0; i < this.pbOkexHosts.length; i++){
-            //     getPositions(this.pbOkexHosts[i], 'normal').then(response => {
-            //             pbOkexCount += 1
-            //             var positions = response.results
-            //             // 每个position添加其他信息
-            //             for (let j = 0; j < positions.length; j++){
-            //                 positions[j]['host'] = response.config.baseURL
-            //                 positions[j]['sty'] = 'plunge_back'
-            //             }
-            //             this.pbOkexPositions = this.pbOkexPositions.concat(positions)
-            //             this.positions = this.positions.concat(positions)
-            //             if (pbOkexCount === this.pbOkexHosts.length ){
-            //                 // 排序
-            //                 this.pbOkexPositionsAvailable = true
-            //                 this.pbOkexPositionsLoading = false
-            //             }
-            //         }
-            //     )
-            // }
-
-            // // pb bybit
-            // this.pbBybitPositions = []
-            // var pbBybitCount = 0
-            // this.pbBybitPositionsLoading = true
-            // this.pbBybitPositionsAvailable = false
-            // for(var i = 0; i < this.pbBybitHosts.length; i++){
-            //     getPositions(this.pbBybitHosts[i], 'normal').then(response => {
-            //             pbBybitCount += 1
-            //             var positions = response.results
-            //             // 每个position添加其他信息
-            //             for (let j = 0; j < positions.length; j++){
-            //                 positions[j]['host'] = response.config.baseURL
-            //                 positions[j]['sty'] = 'plunge_back'
-            //             }
-            //             this.pbBybitPositions = this.pbBybitPositions.concat(positions)
-            //             this.positions = this.positions.concat(positions)
-            //             if (pbBybitCount === this.pbBybitHosts.length ){
-            //                 // 排序
-            //                 this.pbBybitPositionsAvailable = true
-            //                 this.pbBybitPositionsLoading = false
-            //             }
-            //         }
-            //     )
-            // }
-
-            // // pb Binance
-            // this.pbBinancePositions = []
-            // var pbBinanceCount = 0
-            // this.pbBinancePositionsLoading = true
-            // this.pbBinancePositionsAvailable = false
-            // for(var i = 0; i < this.pbBinanceHosts.length; i++){
-            //     getPositions(this.pbBinanceHosts[i], 'normal').then(response => {
-            //             pbBinanceCount += 1
-            //             var positions = response.results
-            //             // 每个position添加其他信息
-            //             for (let j = 0; j < positions.length; j++){
-            //                 positions[j]['host'] = response.config.baseURL
-            //                 positions[j]['sty'] = 'plunge_back'
-            //             }
-            //             this.pbBinancePositions = this.pbBinancePositions.concat(positions)
-            //             this.positions = this.positions.concat(positions)
-            //             if (pbBinanceCount === this.pbBinanceHosts.length ){
-            //                 // 排序
-            //                 this.pbBinancePositionsAvailable = true
-            //                 this.pbBinancePositionsLoading = false
-            //             }
-            //         }
-            //     )
-            // }
+            // tb gate
+            this.tbGatePositions = []
+            var tbGateCount = 0
+            this.tbGatePositionsLoading = true
+            this.tbGatePositionsAvailable = false
+            for(var i = 0; i < this.tbGateHosts.length; i++){
+                getPositions(this.tbGateHosts[i], 'normal').then(response => {
+                        tbGateCount += 1
+                        var positions = response.results
+                        // 每个position添加其他信息
+                        for (let j = 0; j < positions.length; j++){
+                            positions[j]['host'] = response.config.baseURL
+                            positions[j]['sty'] = 'trendline_break'
+                        }
+                        this.tbGatePositions = this.tbGatePositions.concat(positions)
+                        this.positions = this.positions.concat(positions)
+                        if (tbGateCount === this.tbGateHosts.length ){
+                            // 排序
+                            this.tbGatePositionsAvailable = true
+                            this.tbGatePositionsLoading = false
+                        }
+                    }
+                )
+            }
 
             // rsi okex
             this.rsiOkexPositions = []
@@ -1731,6 +1719,31 @@ export default {
                     }
                 )
             }  
+
+            // rsi gate
+            this.rsiGatePositions = []
+            var rsiGateCount = 0
+            this.rsiGatePositionsLoading = true
+            this.rsiGatePositionsAvailable = false
+            for(var i = 0; i < this.rsiGateHosts.length; i++){
+                getPositions(this.rsiGateHosts[i], 'normal').then(response => {
+                        rsiGateCount += 1
+                        var positions = response.results
+                        // 每个position添加其他信息
+                        for (let j = 0; j < positions.length; j++){
+                            positions[j]['host'] = response.config.baseURL
+                            positions[j]['sty'] = 'rsi_mini'
+                        }
+                        this.rsiGatePositions = this.rsiGatePositions.concat(positions)
+                        this.positions = this.positions.concat(positions)
+                        if (rsiGateCount === this.rsiGateHosts.length ){
+                            // 排序
+                            this.rsiGatePositionsAvailable = true
+                            this.rsiGatePositionsLoading = false
+                        }
+                    }
+                )
+            } 
 
             // in okex
             this.inOkexPositions = []
@@ -1881,6 +1894,31 @@ export default {
                     }
                 )
             }  
+
+            // prm gate
+            this.prmGatePositions = []
+            var prmGateCount = 0
+            this.prmGatePositionsLoading = true
+            this.prmGatePositionsAvailable = false
+            for(var i = 0; i < this.prmGateHosts.length; i++){
+                getPositions(this.prmGateHosts[i], 'normal').then(response => {
+                        prmGateCount += 1
+                        var positions = response.results
+                        // 每个position添加其他信息
+                        for (let j = 0; j < positions.length; j++){
+                            positions[j]['host'] = response.config.baseURL
+                            positions[j]['sty'] = 'pivot_reversal_mini'
+                        }
+                        this.prmGatePositions = this.prmGatePositions.concat(positions)
+                        this.positions = this.positions.concat(positions)
+                        if (prmGateCount === this.prmGateHosts.length ){
+                            // 排序
+                            this.prmGatePositionsAvailable = true
+                            this.prmGatePositionsLoading = false
+                        }
+                    }
+                )
+            }
 
             // dad okex
             this.dadOkexPositions = []

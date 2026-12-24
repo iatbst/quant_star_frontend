@@ -11,10 +11,10 @@
             v-bind:positions="positions"
             v-bind:title="'数字货币仓位排名'"
             v-if="
-            tbBinancePositionsAvailable && tbOkexPositionsAvailable && tbBybitPositionsAvailable && tbBitgetPositionsAvailable &&
-            rsiOkexPositionsAvailable && rsiBybitPositionsAvailable && rsiBinancePositionsAvailable &&
+            tbBinancePositionsAvailable && tbOkexPositionsAvailable && tbBybitPositionsAvailable && tbBitgetPositionsAvailable && tbGatePositionsAvailable &&
+            rsiOkexPositionsAvailable && rsiBybitPositionsAvailable && rsiBinancePositionsAvailable && rsiGatePositionsAvailable &&
             inOkexPositionsAvailable && inBybitPositionsAvailable && inBinancePositionsAvailable &&
-            prmOkexPositionsAvailable && prmBybitPositionsAvailable && prmBinancePositionsAvailable &&
+            prmOkexPositionsAvailable && prmBybitPositionsAvailable && prmBinancePositionsAvailable && prmGatePositionsAvailable &&
             dadOkexPositionsAvailable && dadBybitPositionsAvailable && dadBinancePositionsAvailable
             "
             ></position-ranks2> 
@@ -87,6 +87,18 @@
             v-bind:sort-coin="true"
             v-bind:sort-coin-weights="bitgetSortWeights"
             v-if="tbBitgetPositionsAvailable"
+            ></position-map2> 
+
+            <position-map2 
+            v-bind:positions="tbGatePositions" 
+            v-bind:positions-loading="tbGatePositionsLoading"
+            v-bind:exchange="'Gate'"
+            v-bind:strategy="'T'"
+            v-bind:col-count="5"
+            v-bind:show-zero="true"
+            v-bind:sort-coin="true"
+            v-bind:sort-coin-weights="gateSortWeights"
+            v-if="tbGatePositionsAvailable"
             ></position-map2> 
 
             <position-map2 
@@ -163,6 +175,18 @@
             ></position-map2> 
 
             <position-map2 
+            v-bind:positions="prmGatePositions" 
+            v-bind:positions-loading="prmGatePositionsLoading"
+            v-bind:exchange="'Gate'"
+            v-bind:strategy="'PRM'"
+            v-bind:col-count="10"
+            v-bind:show-zero="false"
+            v-bind:sort-coin="true"
+            v-bind:sort-coin-weights="gateSortWeights"
+            v-if="tbGatePositionsAvailable && prmGatePositionsAvailable"
+            ></position-map2> 
+
+            <position-map2 
             v-bind:positions="rsiBinancePositions" 
             v-bind:positions-loading="rsiBinancePositionsLoading"
             v-bind:exchange="'Binance'"
@@ -196,6 +220,18 @@
             v-bind:sort-coin="true"
             v-bind:sort-coin-weights="bybitSortWeights"
             v-if="tbBybitPositionsAvailable && rsiBybitPositionsAvailable"
+            ></position-map2> 
+
+            <position-map2 
+            v-bind:positions="rsiGatePositions" 
+            v-bind:positions-loading="rsiGatePositionsLoading"
+            v-bind:exchange="'Gate'"
+            v-bind:strategy="'RSI'"
+            v-bind:col-count="2"
+            v-bind:show-zero="false"
+            v-bind:sort-coin="true"
+            v-bind:sort-coin-weights="gateSortWeights"
+            v-if="tbGatePositionsAvailable && rsiGatePositionsAvailable"
             ></position-map2> 
             <div align="left">
                 <el-tooltip placement="top-start" align="left">
@@ -274,15 +310,18 @@ export default {
             tbOkexHosts: config.tbOkexHosts,
             tbBybitHosts: config.tbBybitHosts,
             tbBitgetHosts: config.tbBitgetHosts,
+            tbGateHosts: config.tbGateHosts,
             rsiOkexHosts: config.rsiOkexHosts,
             rsiBybitHosts: config.rsiBybitHosts,
             rsiBinanceHosts: config.rsiBinanceHosts,
+            rsiGateHosts: config.rsiGateHosts,
             inOkexHosts: config.inOkexHosts,
             inBybitHosts: config.inBybitHosts,
             inBinanceHosts: config.inBinanceHosts,
             prmOkexHosts: config.prmOkexHosts,
             prmBybitHosts: config.prmBybitHosts,
             prmBinanceHosts: config.prmBinanceHosts,
+            prmGateHosts: config.prmGateHosts,
             dadOkexHosts: config.dadOkexHosts,
             dadBybitHosts: config.dadBybitHosts,
             dadBinanceHosts: config.dadBinanceHosts,
@@ -290,6 +329,7 @@ export default {
             okexSortWeights: {},
             bybitSortWeights: {},
             bitgetSortWeights: {},
+            gateSortWeights: {},
 
             positions: [],
             positionsAvailable: false,
@@ -304,9 +344,15 @@ export default {
             tbBybitPositions: [],
             tbBybitPositionsAvailable: false,
             tbBybitPositionsLoading: false,
-            tbBitgetositions: [],
+            tbBitgetPositions: [],
             tbBitgetPositionsAvailable: false,
             tbBitgetPositionsLoading: false,
+            tbGatePositions: [],
+            tbGatePositionsAvailable: false,
+            tbGatePositionsLoading: false,
+            rsiGatePositions: [],
+            rsiGatePositionsAvailable: false,
+            rsiGatePositionsLoading: false,
             rsiOkexPositions: [],
             rsiOkexPositionsAvailable: false,
             rsiOkexPositionsLoading: false,
@@ -334,6 +380,9 @@ export default {
             inBinancePositions: [],
             inBinancePositionsAvailable: false,
             inBinancePositionsLoading: false,
+            prmGatePositions: [],
+            prmGatePositionsAvailable: false,
+            prmGatePositionsLoading: false,
             prmOkexPositions: [],
             prmOkexPositionsAvailable: false,
             prmOkexPositionsLoading: false,
@@ -513,6 +562,63 @@ export default {
                 )
             }
 
+            // tb gate
+            this.tbGatePositions = []
+            var tbGateCount = 0
+            this.tbGatePositionsLoading = true
+            this.tbGatePositionsAvailable = false
+            for(var i = 0; i < this.tbGateHosts.length; i++){
+                getPositions(this.tbGateHosts[i], 'normal').then(response => {
+                        tbGateCount += 1
+                        var positions = response.results
+                        // 每个position添加其他信息
+                        for (let j = 0; j < positions.length; j++){
+                            positions[j]['host'] = response.config.baseURL
+
+                            // tb策略负责coin权重
+                            var coin = positions[j].worker.name.split('/')[0].split('_').slice(-1,)[0]
+                            if (!(coin in this.gateSortWeights)){
+                                this.gateSortWeights[coin] = positions[j].worker.product_weight == null ? 0 : positions[j].worker.product_weight    // NULL则赋值0
+                            }
+                        }
+                        this.tbGatePositions = this.tbGatePositions.concat(positions)
+                        this.positions = this.positions.concat(positions)
+                        if (tbGateCount === this.tbGateHosts.length ){
+                            // tb策略负责coin权重: weight按照ABC再次排序
+                            this.gateSortWeights = this.rebuildWeights(this.gateSortWeights)
+
+                            // 排序
+                            this.tbGatePositionsAvailable = true
+                            this.tbGatePositionsLoading = false
+                        }
+                    }
+                )
+            }
+
+            // rsi gate
+            this.rsiGatePositions = []
+            var rsiGateCount = 0
+            this.rsiGatePositionsLoading = true
+            this.rsiGatePositionsAvailable = false
+            for(var i = 0; i < this.rsiGateHosts.length; i++){
+                getPositions(this.rsiGateHosts[i], 'normal').then(response => {
+                        rsiGateCount += 1
+                        var positions = response.results
+                        // 每个position添加其他信息
+                        for (let j = 0; j < positions.length; j++){
+                            positions[j]['host'] = response.config.baseURL
+                        }
+                        this.rsiGatePositions = this.rsiGatePositions.concat(positions)
+                        this.positions = this.positions.concat(positions)
+                        if (rsiGateCount === this.rsiGateHosts.length ){
+                            // 排序
+                            this.rsiGatePositionsAvailable = true
+                            this.rsiGatePositionsLoading = false
+                        }
+                    }
+                )
+            }
+
             // rsi okex
             this.rsiOkexPositions = []
             var rsiOkexCount = 0
@@ -656,6 +762,30 @@ export default {
                     }
                 )
             } 
+
+            // prm gate
+            this.prmGatePositions = []
+            var prmGateCount = 0
+            this.prmGatePositionsLoading = true
+            this.prmGatePositionsAvailable = false
+            for(var i = 0; i < this.prmGateHosts.length; i++){
+                getPositions(this.prmGateHosts[i], 'normal').then(response => {
+                        prmGateCount += 1
+                        var positions = response.results
+                        // 每个position添加其他信息
+                        for (let j = 0; j < positions.length; j++){
+                            positions[j]['host'] = response.config.baseURL
+                        }
+                        this.prmGatePositions = this.prmGatePositions.concat(positions)
+                        this.positions = this.positions.concat(positions)
+                        if (prmGateCount === this.prmGateHosts.length ){
+                            // 排序
+                            this.prmGatePositionsAvailable = true
+                            this.prmGatePositionsLoading = false
+                        }
+                    }
+                )
+            }
 
             // prm okex
             this.prmOkexPositions = []

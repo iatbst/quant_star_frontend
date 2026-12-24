@@ -259,7 +259,8 @@ export default {
                 'binance',
                 'okex',
                 'bybit',
-                'bitget'
+                'bitget',
+                'gate'
             ],
             keys: [
                 'trendline_break',
@@ -272,7 +273,8 @@ export default {
                 'binance',
                 'okex',
                 'bybit',
-                'bitget',                
+                'bitget', 
+                'gate',               
                 'all'
             ],
             todayObj: {
@@ -341,7 +343,13 @@ export default {
                     initPosition: 0,
                     position: 0,
                     fundingFees: 0
-                },                           
+                },
+                'gate': {
+                    name: 'Gate',
+                    initPosition: 0,
+                    position: 0,
+                    fundingFees: 0
+                },                            
                 'all': {
                     name: '合计',
                     initPosition: 0,
@@ -403,12 +411,7 @@ export default {
                     this.todayObj[key].longTimer = null     
                     this.todayObj[key].shortTimer = null
                     this.todayObj[key].longWinStop = null
-                    this.todayObj[key].shortWinStop = null                                                   
-                // } else if (key == 'id_nr') {
-                //     this.todayObj[key].longOpen = null
-                //     this.todayObj[key].longFlip = null   
-                //     this.todayObj[key].longTimer = null     
-                //     this.todayObj[key].longWinStop = null               
+                    this.todayObj[key].shortWinStop = null                                                                 
                 } else if (key == 'pivot_reversal_mini') {
                     this.todayObj[key].longOpen = null
                     this.todayObj[key].longFlip = null   
@@ -428,6 +431,10 @@ export default {
         parseTodayPnl(){
             this.todayObj.all.pnl = 0
             for(let sty in this.todayStrategyPnl){
+                if (this.todayObj[sty] == null){
+                    debugger
+                }
+                
                 this.todayObj[sty].pnl = this.todayStrategyPnl[sty]
                 this.todayObj.all.pnl += this.todayStrategyPnl[sty]
             }
@@ -504,8 +511,10 @@ export default {
                 // 特殊处理: trendline_break_tradfi
                 if (sty == 'trendline_break_tradfi'){
                     var crypto_product_type = order.worker.product.crypto_product_type
-                    if (crypto_product_type != null){
-                        sty = sty + '_' + crypto_product_type   // trendline_break_tradfi_stock OR trendline_break_tradfi_future
+                    if (crypto_product_type == 'stock'){
+                        sty = sty + '_stock'   // 股票类
+                    } else {
+                        sty = sty + '_future'  // 其他期货类(eg, bond, currency, commodity等), 不标注就默认为future
                     }
                 }
                 var exchange = order.worker.name.split('_')[0]

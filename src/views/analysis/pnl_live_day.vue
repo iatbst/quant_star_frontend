@@ -365,7 +365,14 @@ export default {
                                 continue
                             }
                             if (this.pnlFilter.strategy != null && this.pnlFilter.strategy != 'any' && this.pnlFilter.strategy != strategy){
-                                continue
+                                // 特殊处理: trendline-break-tradfi-stock 和 trendline-break-tradfi-future
+                                if (this.pnlFilter.strategy == 'trendline-break-tradfi-stock' || this.pnlFilter.strategy == 'trendline-break-tradfi-future'){
+                                    if (strategy != 'trendline-break-tradfi'){
+                                        continue
+                                    }
+                                } else {
+                                    continue
+                                }
                             }
                         
                             pnls.push({
