@@ -170,6 +170,30 @@
 
                     </div>
                 </el-col>
+
+                <!-- Gate -->
+                <el-col :span="6" align="center">
+                    <div style="margin-bottom: 20px; width: 100%">
+                    <exchange-value-lines
+                    v-bind:values="
+                    [
+                        {
+                            title: positionLiveLines.gate.name,
+                            data: positionLiveLines.gate.data,
+                        },
+                        {
+                            title: positionBtLines.gate.name,
+                            data: positionBtLines.gate.data,
+                            color: 'lightgray'
+                        },
+                    ]
+                    "
+                    v-if="backtestDataAvailable" 
+                    style="margin-bottom: 20px">
+                    </exchange-value-lines>
+
+                    </div>
+                </el-col>
             </el-row>
 
             <!--- 实盘-回测: 仓位曲线差对比 -->
@@ -203,7 +227,14 @@
                     <div>
                         <highcharts :options="positionDiffColumns.bitget" style="margin-top: 20px"></highcharts>
                     </div>
-                </el-col>         
+                </el-col>  
+
+                <!-- Gate -->
+                <el-col :span="6" align="center">
+                    <div>
+                        <highcharts :options="positionDiffColumns.gate" style="margin-top: 20px"></highcharts>
+                    </div>
+                </el-col>  
             </el-row>
 
             <!--- 实盘-回测: 资金曲线对比 -->
@@ -306,6 +337,30 @@
 
                     </div>
                 </el-col>
+
+                <!-- Gate -->
+                <el-col :span="6" align="center">
+                    <div style="margin-bottom: 20px; width: 100%">
+                    <exchange-value-lines
+                    v-bind:values="
+                    [
+                        {
+                            title: balanceLiveLines.gate.name,
+                            data: balanceLiveLines.gate.data,
+                        },
+                        {
+                            title: balanceBtLines.gate.name,
+                            data: balanceBtLines.gate.data,
+                            color: 'lightgray'
+                        },
+                    ]
+                    "
+                    v-if="backtestDataAvailable" 
+                    style="margin-bottom: 20px">
+                    </exchange-value-lines>
+
+                    </div>
+                </el-col>
             </el-row>
 
             <!--- 实盘-回测: 资金曲线差对比 -->
@@ -338,6 +393,13 @@
                 <el-col :span="6" align="center">
                     <div>
                         <highcharts :options="balanceDiffColumns.bitget" style="margin-top: 20px"></highcharts>
+                    </div>
+                </el-col>
+
+                <!-- Gate -->
+                <el-col :span="6" align="center">
+                    <div>
+                        <highcharts :options="balanceDiffColumns.gate" style="margin-top: 20px"></highcharts>
                     </div>
                 </el-col>
             </el-row>
@@ -402,7 +464,11 @@ export default {
                 'bitget': {
                     'name': 'Bitget实盘',
                     'data': null
-                },                                           
+                },  
+                'gate': {
+                    'name': 'Gate实盘',
+                    'data': null
+                },                                          
             },
 
             // 平台回测资产曲线
@@ -425,6 +491,10 @@ export default {
                 },
                 'bitget': {
                     'name': 'Bitget回测',
+                    'data': null
+                },  
+                'gate': {
+                    'name': 'Gate回测',
                     'data': null
                 },                                           
             },
@@ -630,7 +700,47 @@ export default {
                         name: 'Bitget',
                         data: [],
                     }],
-                },                                          
+                },   
+                'gate': {
+                    chart: {
+                        type: 'column',
+                        height: 400
+                    },
+
+                    title: {
+                        text: '',
+                    },
+                    xAxis: {
+                        categories: []
+                    },
+                    yAxis: {
+                        title: {
+                            text: ''
+                        },
+                    },
+                    
+                    exporting: { enabled: false },
+                    
+                    // legend: {
+                    //     enabled: false
+                    // },
+
+                    tooltip: {
+                        headerFormat: '<b>{point.x}</b><br/>',
+                        pointFormat: '${point.y}'
+                    },
+                    plotOptions: {
+                        column: {
+                            dataLabels: {
+                                enabled: true
+                            }
+                        },
+                    },
+                    series: [{
+                        name: 'Gate',
+                        data: [],
+                    }],
+                },                                       
             },
 
             // 平台资金差柱状图
@@ -834,7 +944,47 @@ export default {
                         name: 'Bitget',
                         data: [],
                     }],
-                },                                          
+                },   
+                'gate': {
+                    chart: {
+                        type: 'column',
+                        height: 400
+                    },
+
+                    title: {
+                        text: '',
+                    },
+                    xAxis: {
+                        categories: []
+                    },
+                    yAxis: {
+                        title: {
+                            text: ''
+                        },
+                    },
+                    
+                    exporting: { enabled: false },
+                    
+                    // legend: {
+                    //     enabled: false
+                    // },
+
+                    tooltip: {
+                        headerFormat: '<b>{point.x}</b><br/>',
+                        pointFormat: '${point.y}'
+                    },
+                    plotOptions: {
+                        column: {
+                            dataLabels: {
+                                enabled: true
+                            }
+                        },
+                    },
+                    series: [{
+                        name: 'Gate',
+                        data: [],
+                    }],
+                },                                       
             },
 
             // 平台实盘仓位曲线
@@ -858,7 +1008,11 @@ export default {
                 'bitget': {
                     'name': 'Bitget实盘',
                     'data': null
-                },                                           
+                },  
+                'gate': {
+                    'name': 'Gate实盘',
+                    'data': null
+                },                                          
             },
 
             // 平台回测仓位曲线
@@ -882,7 +1036,11 @@ export default {
                 'bitget': {
                     'name': 'Bitget回测',
                     'data': null
-                },                                           
+                }, 
+                'gate': {
+                    'name': 'Gate回测',
+                    'data': null
+                },                                          
             },
 
             strategyAlias: config.strategyAlias, 
