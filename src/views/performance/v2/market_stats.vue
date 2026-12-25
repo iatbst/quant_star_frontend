@@ -3,6 +3,9 @@
         <!-- 总体指标 -->
         <el-row :gutter="0" type="flex"  style="background-color: white; margin-top: 20px">
             <div style="margin-left: 20px; margin-right: 20px; margin-top: 20px; margin-bottom: 20px; width: 100%">
+                <h4 align="center">
+                    市场波动
+                </h4>              
                 <!-- 总体指标1 -->
                 <el-col :span="17" align="center">
                     <el-table

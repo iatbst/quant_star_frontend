@@ -114,9 +114,9 @@ export const constantRoutes = [
     children: [
       {
         path: '/performances/market_stats',
-        name: '市场',
+        name: '市场波动',
         component: () => import('@/views/performance/v2/market_stats'),
-        meta: { title: '市场', icon: 'el-icon-document' }
+        meta: { title: '市场波动', icon: 'el-icon-document' }
       }, 
       {
         path: '/performances/mix4_super_high_perf',
