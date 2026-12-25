@@ -16,105 +16,100 @@
                 </template>
             </el-table-column> 
             
-            <el-table-column label="BINANCE资金(k)" min-width="10%" align="center">
+            <el-table-column label="Binance资金/仓位" min-width="10%" align="center">
                 <template slot-scope="scope">
                     <span style="">
-                        {{toThousands(Math.round(scope.row.binanceBalance/1000))}}
-                    </span>              
-                </template>
-            </el-table-column>
-
-            <el-table-column label="BINANCE仓位(k)" min-width="10%" align="center">
-                <template slot-scope="scope">
+                        {{toThousands(Math.round(scope.row.binanceBalance/1000))}}k
+                    </span>  
+                    &nbsp|&nbsp
                     <span style="color: green" v-if="scope.row.binancePosition >= 0">
-                        {{toThousands(Math.round(scope.row.binancePosition/1000))}}
+                        {{toThousands(Math.round(scope.row.binancePosition/1000))}}k
                     </span>   
                     <span style="color: red" v-else>
-                        {{toThousands(Math.round(scope.row.binancePosition/1000))}}
+                        {{toThousands(Math.round(scope.row.binancePosition/1000))}}k
                     </span>  
-                    &nbsp|&nbsp{{ (Math.abs(scope.row.binancePosition)/scope.row.binanceBalance).toFixed(2) }}X          
-                </template>   
-            </el-table-column>
-
-            <el-table-column label="OKEX资金(k)" min-width="10%" align="center">
-                <template slot-scope="scope">
-                    <span style="">
-                        {{toThousands(Math.round(scope.row.okexBalance/1000))}}
-                    </span>              
+                    &nbsp|&nbsp {{ (Math.abs(scope.row.binancePosition)/scope.row.binanceBalance).toFixed(2) }}X       
                 </template>
             </el-table-column>
 
-            <el-table-column label="OKEX仓位(k)" min-width="10%" align="center">
+            <el-table-column label="Okex资金/仓位" min-width="10%" align="center">
                 <template slot-scope="scope">
+                    <span style="">
+                        {{toThousands(Math.round(scope.row.okexBalance/1000))}}k
+                    </span>  
+                    &nbsp|&nbsp
                     <span style="color: green" v-if="scope.row.okexPosition >= 0">
-                        {{toThousands(Math.round(scope.row.okexPosition/1000))}}
+                        {{toThousands(Math.round(scope.row.okexPosition/1000))}}k
                     </span>   
                     <span style="color: red" v-else>
-                        {{toThousands(Math.round(scope.row.okexPosition/1000))}}
-                    </span> 
-                    &nbsp|&nbsp{{ (Math.abs(scope.row.okexPosition)/scope.row.okexBalance).toFixed(2) }}X              
-                </template>   
-            </el-table-column>
-
-            <el-table-column label="BYBIT资金(k)" min-width="10%" align="center">
-                <template slot-scope="scope">
-                    <span style="">
-                        {{toThousands(Math.round(scope.row.bybitBalance/1000))}}
-                    </span>              
-                </template>
-            </el-table-column>
-
-            <el-table-column label="BYBIT仓位(k)" min-width="10%" align="center">
-                <template slot-scope="scope">
-                    <span style="color: green" v-if="scope.row.bybitPosition >= 0">
-                        {{toThousands(Math.round(scope.row.bybitPosition/1000))}}
-                    </span>   
-                    <span style="color: red" v-else>
-                        {{toThousands(Math.round(scope.row.bybitPosition/1000))}}
+                        {{toThousands(Math.round(scope.row.okexPosition/1000))}}k
                     </span>  
-                    &nbsp|&nbsp{{ (Math.abs(scope.row.bybitPosition)/scope.row.bybitBalance).toFixed(2) }}X             
-                </template>   
-            </el-table-column>
-
-            <el-table-column label="BITGET资金(k)" min-width="10%" align="center">
-                <template slot-scope="scope">
-                    <span style="">
-                        {{toThousands(Math.round(scope.row.bitgetBalance/1000))}}
-                    </span>              
+                    &nbsp|&nbsp {{ (Math.abs(scope.row.okexPosition)/scope.row.okexBalance).toFixed(2) }}X       
                 </template>
             </el-table-column>
 
-            <el-table-column label="BITGET仓位(k)" min-width="10%" align="center">
+            <el-table-column label="Bybit资金/仓位" min-width="10%" align="center">
                 <template slot-scope="scope">
+                    <span style="">
+                        {{toThousands(Math.round(scope.row.bybitBalance/1000))}}k
+                    </span>  
+                    &nbsp|&nbsp
+                    <span style="color: green" v-if="scope.row.bybitPosition >= 0">
+                        {{toThousands(Math.round(scope.row.bybitPosition/1000))}}k
+                    </span>   
+                    <span style="color: red" v-else>
+                        {{toThousands(Math.round(scope.row.bybitPosition/1000))}}k
+                    </span>  
+                    &nbsp|&nbsp {{ (Math.abs(scope.row.bybitPosition)/scope.row.bybitBalance).toFixed(2) }}X       
+                </template>
+            </el-table-column>
+
+            <el-table-column label="Bitget资金/仓位" min-width="10%" align="center">
+                <template slot-scope="scope">
+                    <span style="">
+                        {{toThousands(Math.round(scope.row.bitgetBalance/1000))}}k
+                    </span>  
+                    &nbsp|&nbsp
                     <span style="color: green" v-if="scope.row.bitgetPosition >= 0">
-                        {{toThousands(Math.round(scope.row.bitgetPosition/1000))}}
+                        {{toThousands(Math.round(scope.row.bitgetPosition/1000))}}k
                     </span>   
                     <span style="color: red" v-else>
-                        {{toThousands(Math.round(scope.row.bitgetPosition/1000))}}
-                    </span> 
-                    &nbsp|&nbsp{{ (Math.abs(scope.row.bitgetPosition)/scope.row.bitgetBalance).toFixed(2) }}X              
-                </template>   
-            </el-table-column>    
-
-            <el-table-column label="GATE资金(k)" min-width="10%" align="center">
-                <template slot-scope="scope">
-                    <span style="">
-                        {{toThousands(Math.round(scope.row.gateBalance/1000))}}
-                    </span>              
+                        {{toThousands(Math.round(scope.row.bitgetPosition/1000))}}k
+                    </span>  
+                    &nbsp|&nbsp {{ (Math.abs(scope.row.bitgetPosition)/scope.row.bitgetBalance).toFixed(2) }}X       
                 </template>
             </el-table-column>
 
-            <el-table-column label="GATE仓位(k)" min-width="10%" align="center">
+            <el-table-column label="Gate资金/仓位" min-width="10%" align="center">
                 <template slot-scope="scope">
+                    <span style="">
+                        {{toThousands(Math.round(scope.row.gateBalance/1000))}}k
+                    </span>  
+                    &nbsp|&nbsp
                     <span style="color: green" v-if="scope.row.gatePosition >= 0">
-                        {{toThousands(Math.round(scope.row.gatePosition/1000))}}
+                        {{toThousands(Math.round(scope.row.gatePosition/1000))}}k
                     </span>   
                     <span style="color: red" v-else>
-                        {{toThousands(Math.round(scope.row.gatePosition/1000))}}
-                    </span> 
-                    &nbsp|&nbsp{{ (Math.abs(scope.row.gatePosition)/scope.row.gateBalance).toFixed(2) }}X              
-                </template>   
-            </el-table-column>                 
+                        {{toThousands(Math.round(scope.row.gatePosition/1000))}}k
+                    </span>  
+                    &nbsp|&nbsp {{ (Math.abs(scope.row.gatePosition)/scope.row.gateBalance).toFixed(2) }}X       
+                </template>
+            </el-table-column>
+
+            <el-table-column label="" min-width="10%" align="center">
+                <template slot-scope="scope">  
+                </template>
+            </el-table-column>
+
+            <el-table-column label="" min-width="10%" align="center">
+                <template slot-scope="scope">  
+                </template>
+            </el-table-column>
+
+            <el-table-column label="" min-width="10%" align="center">
+                <template slot-scope="scope">  
+                </template>
+            </el-table-column>
         </el-table>
     </div>
 </template>

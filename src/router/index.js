@@ -113,17 +113,53 @@ export const constantRoutes = [
     meta: { title: '策略', icon: 'el-icon-s-data' },
     children: [
       {
-        path: '/performances/all',
-        name: '总体',
-        component: () => import('@/views/performance/v2/all_perf'),
-        meta: { title: '总体', icon: 'el-icon-document' }
+        path: '/performances/market_stats',
+        name: '市场',
+        component: () => import('@/views/performance/v2/market_stats'),
+        meta: { title: '市场', icon: 'el-icon-document' }
+      }, 
+      {
+        path: '/performances/mix4_super_high_perf',
+        name: '超高风险-4S',
+        component: () => import('@/views/performance/v2/mix4_super_high_perf'),
+        meta: { title: '超高风险-4S', icon: 'el-icon-document' }
+      },      
+      {
+        path: '/performances/mix6_high_perf',
+        name: '高风险-6S',
+        component: () => import('@/views/performance/v2/mix6_high_perf'),
+        meta: { title: '高风险-6S', icon: 'el-icon-document' }
+      },      
+      {
+        path: '/performances/mix6_mid_perf',
+        name: '中风险-6S',
+        component: () => import('@/views/performance/v2/mix6_mid_perf'),
+        meta: { title: '中风险-6S', icon: 'el-icon-document' }
+      },    
+      {
+        path: '/performances/mix6_low_perf',
+        name: '低风险-6S',
+        component: () => import('@/views/performance/v2/mix6_low_perf'),
+        meta: { title: '低风险-6S', icon: 'el-icon-document' }
       },
+      {
+        path: '/performances/mix2_tb_perf',
+        name: '低风险-2T',
+        component: () => import('@/views/performance/v2/mix2_tb_perf'),
+        meta: { title: '低风险-2T', icon: 'el-icon-document' }
+      },     
       {
         path: '/performances/tb',
         name: 'TC',
         component: () => import('@/views/performance/v2/tb_perf'),
         meta: { title: 'TC', icon: 'el-icon-s-marketing' }
       },
+      {
+        path: '/performances/tb_tradfi',
+        name: 'TS/TF',
+        component: () => import('@/views/performance/v2/tb_tradfi_perf'),
+        meta: { title: 'TS/TF', icon: 'el-icon-s-marketing' }
+      },     
       {
         path: '/performances/in',
         name: 'IN',
@@ -140,8 +176,14 @@ export const constantRoutes = [
         path: '/performances/rsi',
         name: 'RS',
         component: () => import('@/views/performance/v2/rsi_perf'),
-        meta: { title: 'RSI', icon: 'el-icon-s-marketing' }
+        meta: { title: 'RS', icon: 'el-icon-s-marketing' }
       },
+      {
+        path: '/performances/ad',
+        name: 'AD',
+        component: () => import('@/views/performance/v2/ad_perf'),
+        meta: { title: 'AD', icon: 'el-icon-s-marketing' }
+      },     
       {
         path: '/performances/offline',
         name: '下线策略',

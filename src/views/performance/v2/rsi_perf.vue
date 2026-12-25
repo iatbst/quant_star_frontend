@@ -3,6 +3,9 @@
         <!-- 月度收益率表头 -->
         <el-row :gutter="0" type="flex"  style="background-color: white; margin-top: 20px">
             <div style="margin-left: 20px; margin-right: 20px; margin-top: 20px; margin-bottom: 0px; width: 100%">
+                <h4 align="center">
+                    策略RS
+                </h4>
                 <!-- 2021 ~ Now -->
                 <el-col :span="4" align="center" v-for="headerData in monthPnlHeaders">
                     <el-table
@@ -67,6 +70,104 @@
                 数据更新时间: {{ updateTs | epochToTimestamp }}
             </span>
         </div>
+
+        <!-- 策略总体表现 + 回撤 -->
+        <el-row :gutter="0" type="flex"  style="background-color: white; margin-top: 20px">
+            <div style="margin-left: 20px; margin-right: 20px; margin-top: 20px; margin-bottom: 20px; width: 100%">
+                <!-- 策略总体表现 -->
+                <el-col :span="12" align="center">
+                    <el-table
+                    :data="tradeStatsData"
+                    :header-cell-style="{ background: '#f2f2f2' }"
+                    v-loading="!reportAvailable"
+                    style="width: 100%;">
+                        <el-table-column label="" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.rowName }}
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="平均损益" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                <span v-if="scope.row.avgPnl < 0" style="color: red">
+                                    {{ (scope.row.avgPnl*100).toFixed(2) }}%
+                                </span>
+                                <span v-else>
+                                    {{ (scope.row.avgPnl*100).toFixed(2) }}%
+                                </span>
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="胜率" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ (scope.row.winRatio*100).toFixed(1) }}%
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="盈亏比" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.winLoseRatio.toFixed(3) }}
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="夏普比率" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                <span v-if="scope.row.sharpeRatio < 0" style="color: red">
+                                    {{ scope.row.sharpeRatio.toFixed(3) }}
+                                </span>
+                                <span v-else>
+                                    {{ scope.row.sharpeRatio.toFixed(3) }}
+                                </span>
+                            </template>
+                        </el-table-column>
+        
+                        <el-table-column label="索提诺比率" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                <span v-if="scope.row.sortinoRatio < 0" style="color: red">
+                                    {{ scope.row.sortinoRatio.toFixed(3) }}
+                                </span>
+                                <span v-else>
+                                    {{ scope.row.sortinoRatio.toFixed(3) }}
+                                </span>
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                </el-col>
+
+                <!-- 回撤 -->
+                <el-col :span="11" align="center" :offset="1">
+                    <el-table
+                    :data="drawBackData"
+                    :header-cell-style="{ background: '#f2f2f2' }"
+                    v-loading="!reportAvailable"
+                    style="width: 100%">
+                        <el-table-column label="实时回撤" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ (scope.row.dd*100).toFixed(1) }}%
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="历史最大回撤" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ (scope.row.mdd*100).toFixed(1) }}%
+                            </template>
+                        </el-table-column>
+        
+                        <el-table-column label="实时回撤日数" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.ddDays }}
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="历史最大回撤日数" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.mddDays }}
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                </el-col>
+            </div>
+        </el-row>
 
         <!-- 子策略表现 -->
         <el-row :gutter="0" type="flex"  style="background-color: white; margin-top: 20px">
@@ -272,104 +373,6 @@
                                 <span v-else>
                                     {{ (scope.row.sty16.avg_pnl_ptg *100).toFixed(1) }}%
                                 </span>
-                            </template>
-                        </el-table-column>
-                    </el-table>
-                </el-col>
-            </div>
-        </el-row>
-
-        <!-- 策略总体表现 + 回撤 -->
-        <el-row :gutter="0" type="flex"  style="background-color: white; margin-top: 20px">
-            <div style="margin-left: 20px; margin-right: 20px; margin-top: 20px; margin-bottom: 20px; width: 100%">
-                <!-- 策略总体表现 -->
-                <el-col :span="12" align="center">
-                    <el-table
-                    :data="tradeStatsData"
-                    :header-cell-style="{ background: '#f2f2f2' }"
-                    v-loading="!reportAvailable"
-                    style="width: 100%;">
-                        <el-table-column label="" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.rowName }}
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="平均损益" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                <span v-if="scope.row.avgPnl < 0" style="color: red">
-                                    {{ (scope.row.avgPnl*100).toFixed(2) }}%
-                                </span>
-                                <span v-else>
-                                    {{ (scope.row.avgPnl*100).toFixed(2) }}%
-                                </span>
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="胜率" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ (scope.row.winRatio*100).toFixed(1) }}%
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="盈亏比" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.winLoseRatio.toFixed(3) }}
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="夏普比率" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                <span v-if="scope.row.sharpeRatio < 0" style="color: red">
-                                    {{ scope.row.sharpeRatio.toFixed(3) }}
-                                </span>
-                                <span v-else>
-                                    {{ scope.row.sharpeRatio.toFixed(3) }}
-                                </span>
-                            </template>
-                        </el-table-column>
-        
-                        <el-table-column label="索提诺比率" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                <span v-if="scope.row.sortinoRatio < 0" style="color: red">
-                                    {{ scope.row.sortinoRatio.toFixed(3) }}
-                                </span>
-                                <span v-else>
-                                    {{ scope.row.sortinoRatio.toFixed(3) }}
-                                </span>
-                            </template>
-                        </el-table-column>
-                    </el-table>
-                </el-col>
-
-                <!-- 回撤 -->
-                <el-col :span="11" align="center" :offset="1">
-                    <el-table
-                    :data="drawBackData"
-                    :header-cell-style="{ background: '#f2f2f2' }"
-                    v-loading="!reportAvailable"
-                    style="width: 100%">
-                        <el-table-column label="实时回撤" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ (scope.row.dd*100).toFixed(1) }}%
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="历史最大回撤" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ (scope.row.mdd*100).toFixed(1) }}%
-                            </template>
-                        </el-table-column>
-        
-                        <el-table-column label="实时回撤日数" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.ddDays }}
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="历史最大回撤日数" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.mddDays }}
                             </template>
                         </el-table-column>
                     </el-table>

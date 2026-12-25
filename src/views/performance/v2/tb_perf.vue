@@ -3,6 +3,9 @@
         <!-- 月度收益率表头 -->
         <el-row :gutter="0" type="flex"  style="background-color: white; margin-top: 20px">
             <div style="margin-left: 20px; margin-right: 20px; margin-top: 20px; margin-bottom: 0px; width: 100%">
+                <h4 align="center">
+                    策略TC
+                </h4>
                 <!-- 2021 ~ Now -->
                 <el-col :span="4" align="center" v-for="headerData in monthPnlHeaders">
                     <el-table
@@ -67,97 +70,6 @@
                 数据更新时间: {{ updateTs | epochToTimestamp }}
             </span>
         </div>
-
-        <!-- 子策略表现 -->
-        <el-row :gutter="0" type="flex"  style="background-color: white; margin-top: 20px">
-            <div style="margin-left: 20px; margin-right: 20px; margin-top: 20px; margin-bottom: 20px; width: 100%">
-                <el-col :span="24" align="center">
-                    <el-table
-                    :data="strategyStatsData"
-                    :header-cell-style="{ background: '#f2f2f2' }"
-                    v-loading="!reportAvailable"
-                    style="width: 100%;">
-                        <el-table-column label="" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.rowName }}
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="TB-1" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.sty1.count }} x 
-                                <span v-if="scope.row.sty1.avg_pnl_ptg < 0" style="color: red">
-                                    {{ (scope.row.sty1.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                                <span v-else>
-                                    {{ (scope.row.sty1.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="TB-2" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.sty2.count }} x 
-                                <span v-if="scope.row.sty2.avg_pnl_ptg < 0" style="color: red">
-                                    {{ (scope.row.sty2.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                                <span v-else>
-                                    {{ (scope.row.sty2.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="TB-3" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.sty3.count }} x 
-                                <span v-if="scope.row.sty3.avg_pnl_ptg < 0" style="color: red">
-                                    {{ (scope.row.sty3.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                                <span v-else>
-                                    {{ (scope.row.sty3.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="TB-4" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.sty4.count }} x 
-                                <span v-if="scope.row.sty4.avg_pnl_ptg < 0" style="color: red">
-                                    {{ (scope.row.sty4.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                                <span v-else>
-                                    {{ (scope.row.sty4.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                            </template>
-                        </el-table-column>
-        
-                        <el-table-column label="TB-5" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.sty5.count }} x 
-                                <span v-if="scope.row.sty5.avg_pnl_ptg < 0" style="color: red">
-                                    {{ (scope.row.sty5.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                                <span v-else>
-                                    {{ (scope.row.sty5.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                            </template>
-                        </el-table-column>
-
-                        <el-table-column label="TB-6" min-width="10%" align="center">
-                            <template slot-scope="scope">
-                                {{ scope.row.sty6.count }} x 
-                                <span v-if="scope.row.sty6.avg_pnl_ptg < 0" style="color: red">
-                                    {{ (scope.row.sty6.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                                <span v-else>
-                                    {{ (scope.row.sty6.avg_pnl_ptg *100).toFixed(1) }}%
-                                </span>
-                            </template>
-                        </el-table-column>
-                    </el-table>
-                </el-col>
-            </div>
-        </el-row>
 
         <!-- 策略总体表现 + 回撤 -->
         <el-row :gutter="0" type="flex"  style="background-color: white; margin-top: 20px">
@@ -250,6 +162,97 @@
                         <el-table-column label="历史最大回撤日数" min-width="10%" align="center">
                             <template slot-scope="scope">
                                 {{ scope.row.mddDays }}
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                </el-col>
+            </div>
+        </el-row>
+
+        <!-- 子策略表现 -->
+        <el-row :gutter="0" type="flex"  style="background-color: white; margin-top: 20px">
+            <div style="margin-left: 20px; margin-right: 20px; margin-top: 20px; margin-bottom: 20px; width: 100%">
+                <el-col :span="24" align="center">
+                    <el-table
+                    :data="strategyStatsData"
+                    :header-cell-style="{ background: '#f2f2f2' }"
+                    v-loading="!reportAvailable"
+                    style="width: 100%;">
+                        <el-table-column label="" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.rowName }}
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="TB-1" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.sty1.count }} x 
+                                <span v-if="scope.row.sty1.avg_pnl_ptg < 0" style="color: red">
+                                    {{ (scope.row.sty1.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                                <span v-else>
+                                    {{ (scope.row.sty1.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="TB-2" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.sty2.count }} x 
+                                <span v-if="scope.row.sty2.avg_pnl_ptg < 0" style="color: red">
+                                    {{ (scope.row.sty2.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                                <span v-else>
+                                    {{ (scope.row.sty2.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="TB-3" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.sty3.count }} x 
+                                <span v-if="scope.row.sty3.avg_pnl_ptg < 0" style="color: red">
+                                    {{ (scope.row.sty3.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                                <span v-else>
+                                    {{ (scope.row.sty3.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="TB-4" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.sty4.count }} x 
+                                <span v-if="scope.row.sty4.avg_pnl_ptg < 0" style="color: red">
+                                    {{ (scope.row.sty4.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                                <span v-else>
+                                    {{ (scope.row.sty4.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                            </template>
+                        </el-table-column>
+        
+                        <el-table-column label="TB-5" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.sty5.count }} x 
+                                <span v-if="scope.row.sty5.avg_pnl_ptg < 0" style="color: red">
+                                    {{ (scope.row.sty5.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                                <span v-else>
+                                    {{ (scope.row.sty5.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="TB-6" min-width="10%" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.sty6.count }} x 
+                                <span v-if="scope.row.sty6.avg_pnl_ptg < 0" style="color: red">
+                                    {{ (scope.row.sty6.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
+                                <span v-else>
+                                    {{ (scope.row.sty6.avg_pnl_ptg *100).toFixed(1) }}%
+                                </span>
                             </template>
                         </el-table-column>
                     </el-table>
