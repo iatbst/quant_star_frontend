@@ -185,10 +185,16 @@ export const constantRoutes = [
         meta: { title: 'AD', icon: 'el-icon-s-marketing' }
       },     
       {
-        path: '/performances/offline',
-        name: '下线策略',
-        component: () => import('@/views/performance/v2/offline_perf'),
-        meta: { title: '下线策略', icon: 'el-icon-s-marketing' }
+        path: '/performances/offline_dc_pr',
+        name: '下线策略DC/PR',
+        component: () => import('@/views/performance/v2/offline_dc_pr_perf'),
+        meta: { title: '下线策略DC/PR', icon: 'el-icon-s-marketing' }
+      },     
+      {
+        path: '/performances/offline_pb',
+        name: '下线策略PB',
+        component: () => import('@/views/performance/v2/offline_pb_perf'),
+        meta: { title: '下线策略PB', icon: 'el-icon-s-marketing' }
       }
     ]
   },

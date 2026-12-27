@@ -3,6 +3,9 @@
         <!-- 月度收益率表头 -->
         <el-row :gutter="0" type="flex"  style="background-color: white; margin-top: 20px">
             <div style="margin-left: 20px; margin-right: 20px; margin-top: 20px; margin-bottom: 0px; width: 100%">
+                <h4 align="center">
+                    下线策略PB
+                </h4>
                 <!-- 2021 ~ Now -->
                 <el-col :span="4" align="center" v-for="headerData in monthPnlHeaders">
                     <el-table
@@ -565,7 +568,7 @@ export default {
         },
 
         fetchReport(){
-            var reportName = 'pb_performance'
+            var reportName = 'offline_pb_performance'
             this.reportAvailable = false
             getBacktestReportByName(config.masterHost, reportName).then(response => {
                 // 月度收益
