@@ -1381,6 +1381,7 @@ export default {
         },
 
         // 从Master获取所pnl lines
+        // 注意: 年中间上线的测试可能需要临时修正(参考下方的trendline和dc_atr_divergencec策略), 也可能不需要(因为中途建仓的trade可以根据trade.entry_avg_price计算真实的pnl了)
         fetchPnlLines(){
             this.pnlLinesRefresh = new Date()
             getPortfolioDataByName(config.cryptoParentPfo, config.masterHost, 'pnl_line,pnl_line_set').then(response => {
@@ -1417,12 +1418,12 @@ export default {
                     this.pnlLines.dc_atr_divergence.data = parentPfoData.pnl_line.dc_atr_divergence.year_now
                     this.pnlLines.dc_atr_divergence.available = true 
                     // 临时修正: 2026-06-12的策略pnl归零,之后的日期都减去这个offset(因为中途入场建仓了!)
-                    var offsetPnl = this.pnlLines.dc_atr_divergence.data['2026-06-12']
-                    for(let date in this.pnlLines.dc_atr_divergence.data){
-                        if(date >= '2026-06-12'){
-                            this.pnlLines.dc_atr_divergence.data[date] -= offsetPnl
-                        }
-                    }
+                    // var offsetPnl = this.pnlLines.dc_atr_divergence.data['2026-06-12']
+                    // for(let date in this.pnlLines.dc_atr_divergence.data){
+                    //     if(date >= '2026-06-12'){
+                    //         this.pnlLines.dc_atr_divergence.data[date] -= offsetPnl
+                    //     }
+                    // }
 
                     // trendline_break_tradfi
                     this.pnlLines.trendline_break_tradfi_stock.data = parentPfoData.pnl_line_set.trendline_break_tradfi.stock.year_now
